@@ -1,11 +1,11 @@
-==Microsoft Excel - Macro to 'Paste as Values' or 'Paste as Unformatted Text'
+# Microsoft Excel - Macro to 'Paste as Values' or 'Paste as Unformatted Text'
 Here is Visual Basic code to use in Microsoft Excel.  Here's the idea: once you have something in your clipboard, I use Control-Shift-V to paste the clipboard contents into my spreadsheet as unformatted text. 
 
 Assume there is something in the clipboard.
-  # The code will first try to "Paste as Values." If you have Excel cells copied, it will paste the cells as if you had selected Edit -> Paste Special -> Values -> OK. 
-  # If there is an error (e.g. you had hit Copy in another program) it will then try to "Paste as Unformatted Text."  If there is text in your clipboard, it will paste the cells as if you had selected Edit -> Paste Special -> Text -> OK.
-  # If that doesn't work (e.g. you are trying to paste a .jpeg image), it will display the error messages you just generated.
-  # To install the code.  Just create a new macro (Tools -> Macros ).  Assign it to the keyboard command you wish.  Ideally, you would create the macro in the Personal.xls file so the command is available whenever you open excel.  If you don't know about Excel Macros, just google "Excel Macros."  Paste in the following text and save:
+* The code will first try to "Paste as Values." If you have Excel cells copied, it will paste the cells as if you had selected Edit -> Paste Special -> Values -> OK. 
+* If there is an error (e.g. you had hit Copy in another program) it will then try to "Paste as Unformatted Text."  If there is text in your clipboard, it will paste the cells as if you had selected Edit -> Paste Special -> Text -> OK.
+* If that doesn't work (e.g. you are trying to paste a .jpeg image), it will display the error messages you just generated.
+* To install the code.  Just create a new macro (Tools -> Macros ).  Assign it to the keyboard command you wish.  Ideally, you would create the macro in the Personal.xls file so the command is available whenever you open excel.  If you don't know about Excel Macros, just google "Excel Macros."  Paste in the following text and save:
 
 ```
 Sub PasteAsText()
@@ -34,11 +34,9 @@ Sub PasteAsText()
  'Application.CutCopyMode = False
 End Sub
 ```
-
-
 There is one drawback to this method: Running a macro will erase your Undo (Ctrl-Z) history. 
 
-=Microsoft Word
+# Microsoft Word
 For Microsoft Word, the code is only slightly different:
 
 ```
@@ -57,7 +55,7 @@ End Sub
 ```
 
 
-== Excel comments
+# Excel comments
 
 Reset the size & location of comments in excel:
 
@@ -103,7 +101,7 @@ Next
 End Sub
 ```
 
-==outlook:  for got to attach file to an email?
+# outlook:  for got to attach file to an email?
 
 This Outlook macro will politely remind you to attach a file if it finds the word "attach" in your email and no actual attached file.
 Adding a macro to Outlook is easy. Just copy everything below starting with "Private Sub" through "End Sub." In Outlook, select the "Tools / Macro / Visual Basic Editor" menu option. You may need to expand the project by clicking the plus signs under Project1 until you see ThisOutlookSession, and double-click it. Click into the big white empty page and hit Paste.
