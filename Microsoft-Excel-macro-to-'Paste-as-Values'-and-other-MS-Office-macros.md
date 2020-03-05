@@ -1,10 +1,4 @@
-#summary Microsoft Excel macro to 'Paste as Values' and other MS Office macros
-#labels Featured,Excel,Word,VBA,macro,paste-values
-#sidebar TableOfContents
-
-<wiki:toc max_depth="2" />
-
-=Microsoft Excel - Macro to 'Paste as Values' or 'Paste as Unformatted Text'=
+==Microsoft Excel - Macro to 'Paste as Values' or 'Paste as Unformatted Text'
 Here is Visual Basic code to use in Microsoft Excel.  Here's the idea: once you have something in your clipboard, I use Control-Shift-V to paste the clipboard contents into my spreadsheet as unformatted text. 
 
 Assume there is something in the clipboard.
@@ -44,7 +38,7 @@ End Sub
 
 There is one drawback to this method: Running a macro will erase your Undo (Ctrl-Z) history. 
 
-=Microsoft Word=
+=Microsoft Word
 For Microsoft Word, the code is only slightly different:
 
 ```
@@ -63,9 +57,7 @@ End Sub
 ```
 
 
-= Other Stuff = 
-
-== Excel comments ==
+== Excel comments
 
 Reset the size & location of comments in excel:
 
@@ -111,8 +103,7 @@ Next
 End Sub
 ```
 
-==outlook:  for got to attach file to an email?  ==
-
+==outlook:  for got to attach file to an email?
 
 This Outlook macro will politely remind you to attach a file if it finds the word "attach" in your email and no actual attached file.
 Adding a macro to Outlook is easy. Just copy everything below starting with "Private Sub" through "End Sub." In Outlook, select the "Tools / Macro / Visual Basic Editor" menu option. You may need to expand the project by clicking the plus signs under Project1 until you see ThisOutlookSession, and double-click it. Click into the big white empty page and hit Paste.
@@ -145,36 +136,4 @@ If Err.Number <> 0 Then
     MsgBox "Outlook Attachment Reminder Error: " & Err.Description, vbExclamation, "Outlook Attachment Reminder Error"
 End If
 End Sub
-
 ```
-
-
-Here's what I did to make this site. 
-
-I assume you have Stata and Mercurial/TortoiseHg.
-
-  # Create new project on http://code.google.com  (In my case, http://code.google.com/p/kk-adofiles/)
-  # Initialize project on my computer.
-```
- cd C:\Projects\code.google.com\
- hg init kk-adofiles
-```
-  # Run my -pub2web- program from Stata
-```
-. pub2web pub2web memmax did3 <other packages> ///
-    using "C:\Projects\code.google.com\kk-adofiles" ///
-    , replace author("Keith Kranker") ///
-    intro("Programs by Keith Kranker, Ph.D. Candidate, Department of Economics, University of Maryland ")
-```
-  # Commit repository and push
-```
- hg add 
- hg commit -m"My message"
- hg push https://kk-adofiles.googlecode.com/hg/kk-adofiles 
-```
-  # Optional: Add project description and wiki pages at code.google.com 
-
-#summary Programs I have found useful for one thing or another
-#labels Featured,Stata,Mercurial,Notepad++,Jungledisk
-#sidebar TableOfContents
-
